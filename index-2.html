@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>春日梦境花园 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --jacaranda-1: #a8b8e0;
+      --jacaranda-2: #c9abc1;
+      --jacaranda-3: #e6bbc7;
+      --waternymph-1: #be9acb;
+      --waternymph-2: #93a8d9;
+      --waternymph-3: #b2e2f0;
+      --punch-1: #ff6b8f;
+      --punch-2: #ff8aac;
+      --golden-swirl-1: #f7e4b3;
+      --golden-swirl-2: #f5c77c;
+      --emerald: #6b9b85;
+      --deep-violet: #6b4e71;
+      --warm-gold: #e8c778;
+      --soft-pink: #f0d4d0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--jacaranda-1) 0%, var(--jacaranda-2) 25%, var(--jacaranda-3) 50%, var(--waternymph-1) 75%, var(--waternymph-2) 100%);
+      background-attachment: fixed;
+      font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.03; pointer-events: none; z-index: 1;
+    }
+    #particles {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 2;
+    }
+    .particle {
+      position: absolute; border-radius: 50%;
+      animation: float linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+    .garden {
+      position: relative; z-index: 10;
+      max-width: 1200px; margin: 0 auto;
+      padding: 4rem 2rem;
+      min-height: 100vh;
+    }
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      text-align: center;
+      background: linear-gradient(135deg, var(--deep-violet) 0%, var(--punch-1) 50%, var(--waternymph-2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.1em;
+      animation: titleGlow 3s ease-in-out infinite;
+    }
+    @keyframes titleGlow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 107, 143, 0.3)); }
+      50% { filter: drop-shadow(0 0 30px rgba(255, 107, 143, 0.6)); }
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 1.5rem;
+      color: var(--deep-violet);
+      opacity: 0.8;
+      margin-bottom: 1rem;
+    }
+    .love-intro {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .love-text {
+      font-size: 1rem;
+      color: var(--deep-violet);
+      opacity: 0.9;
+      margin: 0.3rem 0;
+      font-style: italic;
+    }
+    .flowers-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .flower-card {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      opacity: 0; transform: translateY(30px);
+      transition: all 0.5s ease;
+    }
+    .flower-card.visible {
+      opacity: 1; transform: translateY(0); animation: cardGlow 4s ease-in-out infinite;
+    }
+    @keyframes cardGlow {
+      0%, 100% { box-shadow: 0 8px 32px rgba(107, 78, 113, 0.1); }
+      50% { box-shadow: 0 8px 32px rgba(255, 107, 143, 0.2), 0 0 40px rgba(232, 199, 120, 0.1); }
+    }
+    .flower-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.35);
+    }
+    .flower-icon {
+      font-size: 3rem; margin-bottom: 1rem;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+      transition: transform 0.5s ease;
+    }
+    .flower-card:hover .flower-icon { transform: scale(1.2) rotate(5deg); }
+    .flower-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--deep-violet);
+      margin-bottom: 0.5rem;
+    }
+    .flower-meaning {
+      font-size: 0.95rem;
+      color: #5a5a5a;
+      line-height: 1.6;
+      font-style: italic;
+    }
+    /* 秘密小门样式 */
+    .secret-section {
+      margin-top: 5rem;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    .door-wrapper {
+      display: inline-block;
+      cursor: pointer;
+      position: relative;
+      padding: 1rem;
+    }
+    .door-visual {
+      width: 100px; height: 140px;
+      border: 3px solid var(--deep-violet);
+      border-radius: 8px 8px 4px 4px;
+      position: relative;
+      background: linear-gradient(180deg, rgba(107,78,113,0.1) 0%, rgba(107,78,113,0.3) 100%);
+      box-shadow: inset 0 0 20px rgba(107,78,113,0.2), 0 4px 15px rgba(107,78,113,0.2);
+      transition: all 0.3s ease;
+    }
+    .door-visual:hover {
+      box-shadow: inset 0 0 30px rgba(232,199,120,0.3), 0 0 30px rgba(232,199,120,0.3);
+      border-color: var(--warm-gold);
+    }
+    .door-knob {
+      position: absolute;
+      right: 10px; top: 50%;
+      width: 10px; height: 10px;
+      background: var(--warm-gold);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--warm-gold);
+    }
+    .door-hint {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--deep-violet);
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+    .door-wrapper:hover ~ .door-hint,
+    .door-wrapper:hover .door-hint { opacity: 1; }
+    .hidden-message {
+      margin-top: 2rem;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0; transform: scale(0.9);
+      transition: all 0.6s ease;
+      position: absolute;
+      visibility: hidden;
+    }
+    .hidden-message.revealed {
+      opacity: 1; transform: scale(1);
+      position: relative;
+      visibility: visible;
+    }
+    .hidden-message h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--punch-1);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+    .hidden-message p {
+      color: var(--deep-violet);
+      line-height: 1.8;
+      font-style: italic;
+    }
+    .final-hearts {
+      font-size: 2rem;
+      margin-top: 1rem;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    .deerflow-badge {
+      position: fixed; bottom: 20px; right: 20px;
+      font-size: 12px;
+      color: rgba(107, 78, 113, 0.5);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      z-index: 100;
+    }
+    .deerflow-badge:hover { color: var(--deep-violet); }
+    @media (max-width: 768px) {
+      .flowers-container { grid-template-columns: 1fr; }
+      .title { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="particles"></div>
+  <main class="garden">
+    <h1 class="title">春日梦境花园</h1>
+    <p class="subtitle">Spring Dream Garden</p>
+    <div class="love-intro">
+      <p class="love-text">亲爱的，在这个春天，我想送你一座花园</p>
+      <p class="love-text">每一朵花都是我想对你说的话</p>
+    </div>
+    <div class="flowers-container">
+      <div class="flower-card">
+        <div class="flower-icon">🌸</div>
+        <h3 class="flower-name">樱花 · 初见</h3>
+        <p class="flower-meaning">"还记得我们第一次见面时<br>你笑起来的样子"</p>
+      </div>
+      <div class="flower-card">
+        <div class="flower-icon">💖</div>
+        <h3 class="flower-name">玫瑰 · 心动</h3>
+        <p class="flower-meaning">"每次看到你<br>我的心依然会忍不住加速"</p>
+      </div>
+      <div class="flower-card">
+        <div class="flower-icon">🌻</div>
+        <h3 class="flower-name">向日葵 · 陪伴</h3>
+        <p class="flower-meaning">"无论晴雨<br>你都是我生命里的阳光"</p>
+      </div>
+      <div class="flower-card">
+        <div class="flower-icon">💫</div>
+        <h3 class="flower-name">满天星 · 承诺</h3>
+        <p class="flower-meaning">"我想和你一起<br>数遍每一个365天"</p>
+      </div>
+    </div>
+    <div class="secret-section">
+      <div class="door-wrapper" onclick="openSecret()">
+        <div class="door-visual" id="theDoor">
+          <div class="door-knob"></div>
+        </div>
+      </div>
+      <p class="door-hint">点击小门，发现秘密 ✨</p>
+      <div class="hidden-message" id="secretMessage">
+        <h2>💕 给你的悄悄话 💕</h2>
+        <p>虽然我们经历过一些困难的时刻，<br>但我始终相信，爱是让一切变好的起点。<br><br>我会继续努力，<br>成为值得被你信赖的人。<br><br>谢谢你一直以来的包容，<br>未来的每一天，都想和你一起。<br><br><strong>我爱你。</strong></p>
+        <div class="final-hearts">💝💝💝</div>
+      </div>
+    </div>
+  </main>
+  <a href="https://deerflow.tech" target="_blank" class="deerflow-badge">Created By Deerflow</a>
+  <script>
+    // 创建漂浮粒子
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const colors = ['#ff6b8f', '#f7e4b3', '#e8c778', '#be9acb', '#a8b8e0'];
+      for (let i = 0; i < 25; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.width = particle.style.height = Math.random() * 8 + 4 + 'px';
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.animationDuration = Math.random() * 10 + 8 + 's';
+        particle.style.animationDelay = Math.random() * 5 + 's';
+        particle.style.opacity = Math.random() * 0.4 + 0.3;
+        container.appendChild(particle);
+      }
+    }
+    // 秘密门打开效果
+    function openSecret() {
+      const door = document.getElementById('theDoor');
+      const message = document.getElementById('secretMessage');
+      door.style.transform = 'perspective(500px) rotateY(-75deg)';
+      door.style.opacity = '0.3';
+      door.style.transition = 'all 0.8s ease';
+      setTimeout(() => { message.classList.add('revealed'); }, 400);
+    }
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+      document.querySelectorAll('.flower-card').forEach((card, i) => {
+        setTimeout(() => card.classList.add('visible'), i * 200 + 500);
+      });
+    });
+  </script>
+</body>
+</html>
